@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="CalculatorApp.MVVM.Views.CalcView"
+             Title="CalcView">
+    <Grid RowDefinitions=".4*, .6*">
+        <VerticalStackLayout>
+            <Label Text="{Binding Formula}"
+                   StyleClass="LabelText, LabelOperations"/>
+            <Label Text="{Binding Result}"
+                   StyleClass="LabelText, LabelResult"/>
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1">
+            <BoxView/>
+            <Grid RowDefinitions="*,*,*,*,*"
+                  ColumnDefinitions="*,*,*,*  "
+                  ColumnSpacing="15"
+                  RowSpacing="15"
+                  Padding="15">
+
+                <!-- row1 -->
+                <Button Text="AC"
+                        Command="{Binding ClearCommand}"
+                        Style="{StaticResource YellowButton}"/>
+                <Button Text="⌦"
+                        Grid.Column="1"
+                        Command="{Binding BackspaceCommand}"
+                        Style="{StaticResource YellowButton}"/>
+                <Button Text="%"
+                        Command="{Binding OperationCommand}"
+                        CommandParameter=" % "
+                        Grid.Column="2"
+                        Style="{StaticResource YellowButton}"/>
+                <Button Text="/"
+                        Grid.Column="3"
+                        Command="{Binding OperationCommand}"
+                        CommandParameter=" / "
+                        Style="{StaticResource RedButton}"/>
+                <!-- row2 -->
+                <Button Text="7"
+                        Command="{Binding OperationCommand}"
+                        CommandParameter="7"
+                        Grid.Row="1"/>
+                <Button Text="8"
+                        Grid.Column="1"
+                        Command="{Binding OperationCommand}"
+                        CommandParameter="8"
+                        Grid.Row="1"/>
+                <Button Text="9"
+                        Grid.Column="2"
+                        Command="{Binding OperationCommand}"
+                        CommandParameter="9"
+                        Grid.Row="1"/>
+                <Button Text="*"
+                        Command="{Binding OperationCommand}"
+                        CommandParameter=" * "
+                        Grid.Column="3"
+                        Style="{StaticResource RedButton}"
+                        Grid.Row="1"/>
+                <!-- row3 -->
+                <Button Text="4"
+                        Command="{Binding OperationCommand}"
+                        CommandParameter="4"
+                        Grid.Row="2"/>
+                <Button Text="5"
+                        Command="{Binding OperationCommand}"
+                        CommandParameter="5"
+                        Grid.Column="1"
+                        Grid.Row="2"/>
+                <Button Text="6"
+                        Command="{Binding OperationCommand}"
+                        CommandParameter="6"
+                        Grid.Column="2"
+                        Grid.Row="2"/>
+                <Button Text="-"
+                        Command="{Binding OperationCommand}"
+                        CommandParameter=" - "
+                        Style="{StaticResource RedButton}"
+                        Grid.Column="3"
+                        Grid.Row="2"/>
+                <!-- row4 -->
+                <Button Text="1"
+                        Command="{Binding OperationCommand}"
+                        CommandParameter="1"
+                        Grid.Row="3"/>
+                <Button Text="2"
+                        Command="{Binding OperationCommand}"
+                        CommandParameter="2"
+                        Grid.Column="1"
+                        Grid.Row="3"/>
+                <Button Text="3"
+                        Command="{Binding OperationCommand}"
+                        CommandParameter="3"
+                        Grid.Column="2"
+                        Grid.Row="3"/>
+                <Button Text="+"
+                        Command="{Binding OperationCommand}"
+                        CommandParameter=" + "
+                        Style="{StaticResource RedButton}"
+                        Grid.Column="3"
+                        Grid.Row="3"/>
+
+
+                <!-- row5 -->
+
+                <Button Text="0"
+                        Grid.ColumnSpan="2"
+                        Command="{Binding OperationCommand}"
+                        CommandParameter="0"
+                        Grid.Row="4"/>
+                <Button Text=","
+                        Grid.Column="2"
+                        Grid.Row="4"/>
+                <Button Text="="
+                    Command="{Binding CalculateCommand}"
+                        Grid.Column="3"
+                        Grid.Row="4"/>
+            </Grid>
+        </Grid>
+
+    </Grid>
+</ContentPage>
